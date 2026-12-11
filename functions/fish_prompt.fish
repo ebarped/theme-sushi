@@ -76,6 +76,11 @@ function fish_prompt
 		end
 	end
 
+	# active claudeswap profile (per shell, exported by `claudeswap <profile>`)
+	if test -n "$CLAUDE_PROFILE"
+		printf (yellow)"("(off)"🤖 "(orange)"$CLAUDE_PROFILE"(yellow)") "(off)
+	end
+
 	set -l azure_sub (azure::current_subscription)
 	set -l azure_account (azure::current_account)
 	if test -n "$azure_sub"
